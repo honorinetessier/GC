@@ -7,7 +7,13 @@ public class Main {
         ArrayList<Integer> list = new ArrayList<>();
 
         Matrice m = new Matrice(5); 
+        m.ajouter_arete(0,3);
+        m.ajouter_arete(2,4); 
+        m.ajouter_arete(3,2);
         m.afficher_matrice(); 
+        m.parcours_BFS(); 
+        m.parcours_DFS(); 
+
 
         Liste l = new Liste(5);
         l.afficher_liste(); 
