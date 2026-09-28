@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class AdjMatrix {
@@ -83,4 +82,35 @@ public class AdjMatrix {
 		return this.weighted;
   }
 
+  public AdjMatrix matrix_to_transpose_matrix(){
+    float[][] m = new float[this.n][this.n];
+    for (int i=0;i<this.n;i++){
+      for(int j=0;j<this.n;j++){
+        m[j][i]=this.adjmat[i][j];
+      }
+    }
+    return new AdjMatrix(this.n,this.directed,this.weighted,m);
+  }
+
+/*
+  public AdjList matrix_to_transpose_list(){
+    LinkedList<PairIntFloat>[] l=new LinkedList[this.n];
+    for(int i=0;i<this.n;i++){
+      for(int j=0;j<this.n;j++){
+        if(this.adjmat[i][j]!=0){
+          if(weighted){
+            l[j]= new LinkedList<>();
+            PairIntFloat p= new PairIntFloat(i,this.adjmat[i][j]);
+            l[j].add(p);
+          } else {
+            l[j]= new LinkedList<>();
+            PairIntFloat p= new PairIntFloat(i,0);
+            l[j].add(p);
+          }
+        }
+      }
+    }
+    return new AdjList(this.n,this.directed,this.weighted,l);
+  }
+*/
 }

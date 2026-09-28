@@ -18,14 +18,18 @@ public class Main {
       // As an example, we show how to compute and display the degrees of the vertices
       graphM.computeDegrees(); //calls the function associated with a representation by adjacency matrix
     
-      /*
+    AdjMatrix m1 = graphM.matrix_to_transpose_matrix();
+    m1.computeDegrees();
+   // AdjList m2 = graphM.matrix_to_transpose_list();
+   // m2.computeDegrees();
+      
    // If we choose the representation by adjacency lists
       sc = new Scanner(file);
       AdjList graphL = new AdjList(sc); // The graph is now represented as an adjacency list, with weighted or unweighted nodes
       
       //Again, we show as an example how to compute the degrees
       graphL.computeDegrees(); // calls the function associated with a representation by adjacency lists
-      */
+      
       
       sc.close();
     } catch(Exception e) {
