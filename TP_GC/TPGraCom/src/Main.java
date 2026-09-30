@@ -20,8 +20,8 @@ public class Main {
     
     AdjMatrix m1 = graphM.matrix_to_transpose_matrix();
     m1.computeDegrees();
-   // AdjList m2 = graphM.matrix_to_transpose_list();
-   // m2.computeDegrees();
+    AdjList m2 = graphM.matrix_to_transpose_list();
+    m2.computeDegrees();
       
    // If we choose the representation by adjacency lists
       sc = new Scanner(file);
