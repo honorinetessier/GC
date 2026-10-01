@@ -84,6 +84,9 @@ public class AdjMatrix {
   }
 
   public AdjMatrix matrix_to_transpose_matrix(){
+    if(!this.directed){
+      return this;
+    }
     float[][] m = new float[this.n][this.n];
     for (int i=0;i<this.n;i++){
       for(int j=0;j<this.n;j++){

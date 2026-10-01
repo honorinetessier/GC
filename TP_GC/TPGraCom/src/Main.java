@@ -19,9 +19,11 @@ public class Main {
       graphM.computeDegrees(); //calls the function associated with a representation by adjacency matrix
     
     AdjMatrix m1 = graphM.matrix_to_transpose_matrix();
+    System.out.println("matrix to matrix");
     m1.computeDegrees();
-    AdjList m2 = graphM.matrix_to_transpose_list();
-    m2.computeDegrees();
+    AdjList l1 = graphM.matrix_to_transpose_list();
+    System.out.println("matrix to list");
+    l1.computeDegrees();
       
    // If we choose the representation by adjacency lists
       sc = new Scanner(file);
@@ -30,6 +32,12 @@ public class Main {
       //Again, we show as an example how to compute the degrees
       graphL.computeDegrees(); // calls the function associated with a representation by adjacency lists
       
+    AdjList l2 = graphL.list_to_transpose_list();
+    System.out.println("list to list");
+    l2.computeDegrees();
+    AdjMatrix m2 = graphL.list_to_transpose_matrix();
+    System.out.println("list to matrix");
+    m2.computeDegrees(); 
       
       sc.close();
     } catch(Exception e) {

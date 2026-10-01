@@ -82,6 +82,47 @@ public class AdjList {
 			return this.weighted;
 		}
 
+	public AdjList list_to_transpose_list(){
+		if(!this.directed){
+			return this;
+		}
+		LinkedList<PairIntFloat>[] T=new LinkedList[this.n];
+    	for (int i = 0; i < this.n; i++) {
+        	T[i] = new LinkedList<>();
+    	}
+		
+		for (int i =0; i<n;i++){
+			for (PairIntFloat s : this.adjlist[i]){
+				T[s.getA()].add(new PairIntFloat(i,s.getB()));
+			}
+		}
+		return new AdjList(this.n,this.directed,this.weighted,T);
+	}
+
+	public AdjMatrix list_to_transpose_matrix(){
+		float[][] M = new float[this.n][this.n];
+
+		if(this.weighted){
+			for(int i=0;i<n;i++){
+				for (PairIntFloat s : this.adjlist[i]){
+					M[s.getA()][i]=s.getB();
+				}
+			}
+			
+		} else {
+			for(int i =0;i<n;i++){
+				for(PairIntFloat s : this.adjlist[i]){
+					M[s.getA()][i]=1;
+				}
+			}
+		}
+
+		return new AdjMatrix(this.n,this.directed,this.weighted,M); 
+
+	}
+
+
+
 }
 	
 
