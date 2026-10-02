@@ -1,5 +1,6 @@
 import java.util.LinkedList;
 import java.util.Scanner;
+import java.util.List;
 
 public class AdjMatrix {
 
@@ -116,6 +117,24 @@ public class AdjMatrix {
     }
     
     return new AdjList(this.n,this.directed,this.weighted,l);
+  }
+
+  public boolean Exist_Path_in_AdjMatrix(List<Integer> path){
+
+		int taille = path.size();
+
+		for(int i=1;i<taille;i++){
+
+			int s = path.get(i-1) -1 ;
+			int t = path.get(i) - 1;
+
+			if (this.adjmat[s][t]==0){
+        return false;
+			}
+
+		}
+
+		return true;
   }
 
 }

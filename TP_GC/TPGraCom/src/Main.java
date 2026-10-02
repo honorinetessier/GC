@@ -1,4 +1,6 @@
 import java.io.File;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 
@@ -38,6 +40,13 @@ public class Main {
     AdjMatrix m2 = graphL.list_to_transpose_matrix();
     System.out.println("list to matrix");
     m2.computeDegrees(); 
+
+    // test de chemins existant
+    boolean existeL = graphL.Exist_Path_in_AdjList(Arrays.asList(1, 4, 2));
+    System.out.println("Le chemin existe dans cette liste d'adjacence ? : " + existeL);
+
+    boolean existeG = graphM.Exist_Path_in_AdjMatrix(Arrays.asList(1, 4, 2));
+    System.out.println("Le chemin existe dans cette matrice ? : " + existeG);
       
       sc.close();
     } catch(Exception e) {

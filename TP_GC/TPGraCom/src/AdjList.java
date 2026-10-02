@@ -121,6 +121,36 @@ public class AdjList {
 
 	}
 
+	public boolean Exist_Path_in_AdjList(List<Integer> path){
+
+		int taille = path.size();
+
+		for(int i=1;i<taille;i++){
+
+			int s = path.get(i-1) - 1 ;
+			int t = path.get(i) - 1 ;
+			boolean find=false;
+
+			for(PairIntFloat p : this.adjlist[s]){
+
+				if (p.getA()==t){
+
+					find=true;
+					break;
+				}
+			}
+
+			if (find==false){
+
+				return false;
+			}		
+
+		}
+
+		return true;
+
+	}
+
 
 
 }
