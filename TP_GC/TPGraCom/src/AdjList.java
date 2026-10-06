@@ -124,6 +124,12 @@ public class AdjList {
 	public boolean Exist_Path_in_AdjList(List<Integer> path){
 
 		int taille = path.size();
+		for (int s : path){
+      		if (s>=this.n){
+        		System.out.println("le chemin contient des sommets que le graphe ne possède pas .");
+        		return false;  
+      		}
+    	}
 
 		for(int i=1;i<taille;i++){
 

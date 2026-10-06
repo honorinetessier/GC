@@ -1,6 +1,6 @@
 import java.util.LinkedList;
-import java.util.Scanner;
 import java.util.List;
+import java.util.Scanner;
 
 public class AdjMatrix {
 
@@ -122,6 +122,12 @@ public class AdjMatrix {
   public boolean Exist_Path_in_AdjMatrix(List<Integer> path){
 
 		int taille = path.size();
+    for (int s : path){
+      if (s>=this.n){
+        System.out.println("le chemin contient des sommets que le graphe ne possède pas .");
+        return false;  
+      }
+    }
 
 		for(int i=1;i<taille;i++){
 
