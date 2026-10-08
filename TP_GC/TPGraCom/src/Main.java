@@ -52,9 +52,10 @@ public class Main {
     int[][] df_matrice = graphM.DFSNum(1);
     int[] d_matrice = df_matrice[0]; 
     int[] f_matrice = df_matrice[1];
+    int[] parent_matrice = df_matrice[2];
     for (int i = 0; i < d_matrice.length; i++) {
       int sommet = i + 1;
-      System.out.println("   " + sommet + "   |  " + d_matrice[i] + "  |  " + f_matrice[i]);
+      System.out.println("   " + sommet + "   |  " + d_matrice[i] + "  |  " + f_matrice[i] + " | "+parent_matrice[i] );
     }
     graphM.afficherTypesArcs(d_matrice, f_matrice);
 

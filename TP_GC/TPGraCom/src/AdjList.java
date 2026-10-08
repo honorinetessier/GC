@@ -161,33 +161,35 @@ public class AdjList {
 	public int[][] DFSNum(int s){
 		int[] d = new int[this.n];
 		int[] f = new int[this.n];
+		int[] parent = new int[this.n]; 
 		int nb = 0;
 		int start=s-1;
 		if(this.directed){
 		for(int i=start;i<this.n;i++){
 			if(d[i]==0){
-			nb = DFSNum_directed(i,d,f,nb);
+			nb = DFSNum_directed(i,d,f,nb,parent);
 			}
 		}
 		for(int i=0;i<start;i++){
 			if(d[i]==0){
-			nb = DFSNum_directed(i,d,f,nb);
+			nb = DFSNum_directed(i,d,f,nb,parent);
 			}
 		}
 		}else{
 		//TODO
 		}
 
-		return new int[][] { d, f };
+		return new int[][] { d, f ,parent};
  	}
 
-	private int DFSNum_directed(int s,int[] d,int[] f,int nb){
+	private int DFSNum_directed(int s,int[] d,int[] f,int nb,int[] parent){
 		nb=nb+1;
 		d[s]=nb;
 		for(PairIntFloat u : this.adjlist[s]){
 			int v = u.getA();
 			if (d[v]==0){
-				nb = DFSNum_directed(v, d, f, nb);
+				parent[v]=s;
+				nb = DFSNum_directed(v, d, f, nb,parent);
 			}
 		}
 		nb=nb+1;
@@ -204,9 +206,9 @@ public class AdjList {
 				int sommetU =u+1;
 				int sommetV =v+1;
 					
-				if (d[v]<d[u] && f[u]<f[v]) {
+				if (d[u]<d[v] && f[v]<f[u]) {
 					System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : tree ou foward ");
-					} else if (d[u]<d[v] && f[v]<f[u]) {
+					} else if (d[v]<d[u] && f[u]<f[v]) {
 						System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : back");
 					} else {
 						System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : cross");
@@ -220,19 +222,29 @@ public class AdjList {
 		int[][] df = this.DFSNum(1);
 		int[] d = df[0];
 		int[] f = df[1];
+		int[] parent = df[2];
 		if(this.directed){
-		return hasCycle_directed(d,f);
+		return hasCycle_directed(d,f,parent);
 		} else {
 		return hasCycle_undirected(d,f);
 		}
 
   }
 
-  public boolean hasCycle_directed(int[] d,int[] f){
+  public boolean hasCycle_directed(int[] d,int[] f, int[] parent){
     for(int u=0; u<this.n; u++){
       for(PairIntFloat p : this.adjlist[u]){
 		int v = p.getA();
         if(d[v]<d[u] && f[u]<f[v]){
+			int courant = u;
+            LinkedList<Integer> cycle = new LinkedList<>();
+            cycle.addFirst(courant + 1);
+            while (courant !=v && courant!=-1){
+              courant = parent[courant]; 
+              cycle.addFirst(courant + 1);
+            }
+            cycle.addLast(v + 1);
+            System.out.println(cycle); 
         	return true;
         }
       }
