@@ -143,4 +143,94 @@ public class AdjMatrix {
 		return true;
   }
 
+  public int[][] DFSNum(int s){
+    int[] d = new int[this.n];
+    int[] f = new int[this.n];
+    int nb = 0;
+    int start=s-1;
+    if(this.directed){
+      for(int i=start;i<this.n;i++){
+        if(d[i]==0){
+          nb = DFSNum_directed(i,d,f,nb);
+        }
+      }
+      for(int i=0;i<start;i++){
+        if(d[i]==0){
+          nb = DFSNum_directed(i,d,f,nb);
+        }
+      }
+    }else{
+      //TODO
+    }
+
+    return new int[][] { d, f };
+  }
+
+  private int DFSNum_directed(int s, int[] d, int[] f,int nb){
+    nb=nb+1;
+    d[s]=nb;
+    for(int i=0;i<this.n;i++){
+      if(this.adjmat[s][i]!=0 && d[i]==0){
+        nb = DFSNum_directed(i,d,f,nb);
+      }
+    }
+    nb=nb+1;
+    f[s]=nb;
+
+    return nb;
+  }
+
+  public void afficherTypesArcs(int[] d, int[] f) {
+    System.out.println("----classification_arcs----");
+    
+    for (int u=0; u < this.n; u++) {
+        for (int v=0; v < this.n; v++) {
+            if (this.adjmat[u][v] != 0) {
+                int sommetU =u+1;
+                int sommetV =v+1;
+                
+                if (d[v]<d[u] && f[u]<f[v]) {
+                  System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : tree ou foward ");
+                } else if (d[u]<d[v] && f[v]<f[u]) {
+                    System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : back");
+                } else {
+                    System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : cross");
+                }
+             }
+        }
+    }
+  }
+
+  public boolean hasCycle(){
+    int[][] df = this.DFSNum(1);
+    int[] d = df[0];
+    int[] f = df[1];
+    if(this.directed){
+      return hasCycle_directed(d,f);
+    } else {
+      return hasCycle_undirected(d,f);
+    }
+
+  }
+
+  public boolean hasCycle_directed(int[] d,int[] f){
+    for(int u=0; u<this.n; u++){
+      for(int v=0; v<this.n;v++){
+        if(this.adjmat[u][v]!=0){
+          if(d[v]<d[u] && f[u]<f[v]){
+            return true;
+          }
+        }
+      }
+    }
+    return false; 
+  }
+
+
+  public boolean hasCycle_undirected(int[] d,int[] f){
+      //TODO
+      return false; 
+  }
+
 }
+

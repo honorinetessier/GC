@@ -46,7 +46,37 @@ public class Main {
 
     boolean existeG = graphM.Exist_Path_in_AdjMatrix(Arrays.asList(1, 4, 2));
     System.out.println("Le chemin existe dans cette matrice ? : " + existeG);
-      
+
+
+    System.out.println("----DFSNum_matrice----");
+    int[][] df_matrice = graphM.DFSNum(1);
+    int[] d_matrice = df_matrice[0]; 
+    int[] f_matrice = df_matrice[1];
+    for (int i = 0; i < d_matrice.length; i++) {
+      int sommet = i + 1;
+      System.out.println("   " + sommet + "   |  " + d_matrice[i] + "  |  " + f_matrice[i]);
+    }
+    graphM.afficherTypesArcs(d_matrice, f_matrice);
+
+    System.out.println("----DFSNum_liste----");
+    int[][] df_liste = graphL.DFSNum(1);
+    int[] d_liste = df_liste[0]; 
+    int[] f_liste = df_liste[1];
+    for (int i = 0; i < d_liste.length; i++) {
+      int sommet = i + 1;
+      System.out.println("   " + sommet + "   |  " + d_liste[i] + "  |  " + f_liste[i]);
+    }
+    graphL.afficherTypesArcs(d_liste, f_liste);
+    
+
+    System.out.println("----HasCycle_matrice----");
+    System.out.println(graphM.hasCycle());
+
+    System.out.println("----HasCycle_liste----");
+    System.out.println(graphL.hasCycle());
+
+    
+    
       sc.close();
     } catch(Exception e) {
       e.printStackTrace();
