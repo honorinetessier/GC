@@ -161,10 +161,34 @@ public class AdjMatrix {
         }
       }
     }else{
-      //TODO
+      for(int i=start;i<this.n;i++){
+        if(d[i]==0){
+          nb = DFSNum_undirected(i,d,f,nb,parent);
+        }
+      }
+      for(int i=0;i<start;i++){
+        if(d[i]==0){
+          nb = DFSNum_undirected(i,d,f,nb,parent);
+        }
+      }
     }
 
     return new int[][] { d, f , parent};
+  }
+
+  private int DFSNum_undirected(int s, int[] d, int[] f,int nb,int[] parent){
+    nb=nb+1;
+    d[s]=nb;
+    for(int i=0;i<this.n;i++){
+      if(this.adjmat[s][i]!=0 && d[i]==0 && parent[s]!=i){
+        parent[i]=s;
+        nb = DFSNum_undirected(i,d,f,nb,parent);
+      }
+    }
+    nb=nb+1;
+    f[s]=nb;
+
+    return nb;
   }
 
   private int DFSNum_directed(int s, int[] d, int[] f,int nb,int[] parent){
@@ -208,17 +232,15 @@ public class AdjMatrix {
     int[] d = df[0];
     int[] f = df[1];
     int[] parent = df[2];
-    if(this.directed){
-      return hasCycle_directed(d,f,parent);
-    } else {
-      return hasCycle_undirected(d,f);
-    }
-
+    return Cycle_Path(d,f,parent);
   }
 
-  public boolean hasCycle_directed(int[] d,int[] f, int[] parent){
+  public boolean Cycle_Path(int[] d,int[] f, int[] parent){
     for(int u=0; u<this.n; u++){
       for(int v=0; v<this.n;v++){
+        
+        if (!this.directed && v == parent[u]) continue; 
+
         if(this.adjmat[u][v]!=0){
           if(d[v]<d[u] && f[u]<f[v]){
             int courant = u;
@@ -236,12 +258,6 @@ public class AdjMatrix {
       }
     }
     return false; 
-  }
-
-
-  public boolean hasCycle_undirected(int[] d,int[] f){
-      //TODO
-      return false; 
   }
 
 }

@@ -55,7 +55,7 @@ public class Main {
     int[] parent_matrice = df_matrice[2];
     for (int i = 0; i < d_matrice.length; i++) {
       int sommet = i + 1;
-      System.out.println("   " + sommet + "   |  " + d_matrice[i] + "  |  " + f_matrice[i] + " | "+parent_matrice[i] );
+      System.out.println("   " + sommet + "   |  " + d_matrice[i] + "  |  " + f_matrice[i] + " | "+(parent_matrice[i]+1) );
     }
     graphM.afficherTypesArcs(d_matrice, f_matrice);
 

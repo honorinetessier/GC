@@ -176,11 +176,37 @@ public class AdjList {
 			}
 		}
 		}else{
-		//TODO
+			for(int i=start;i<this.n;i++){
+				if(d[i]==0){
+				nb = DFSNum_undirected(i,d,f,nb,parent);
+				}
+			}
+			for(int i=0;i<start;i++){
+				if(d[i]==0){
+				nb = DFSNum_undirected(i,d,f,nb,parent);
+				}
+			}
 		}
 
 		return new int[][] { d, f ,parent};
  	}
+
+	private int DFSNum_undirected(int s,int[] d,int[] f,int nb,int[] parent){
+		nb=nb+1;
+		d[s]=nb;
+
+		for(PairIntFloat u : this.adjlist[s]){
+			int v = u.getA();
+
+			if (v!=parent[s] && d[v]==0) {
+				parent[v]=s; 
+				nb = DFSNum_undirected(v, d, f, nb,parent);
+			}
+		}
+		nb=nb+1;
+		f[s]=nb;
+		return  nb;
+	}
 
 	private int DFSNum_directed(int s,int[] d,int[] f,int nb,int[] parent){
 		nb=nb+1;
@@ -209,6 +235,7 @@ public class AdjList {
 				if (d[u]<d[v] && f[v]<f[u]) {
 					System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : tree ou foward ");
 					} else if (d[v]<d[u] && f[u]<f[v]) {
+
 						System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : back");
 					} else {
 						System.out.println("Arc (" + sommetU + " -> " + sommetV + ") : cross");
@@ -223,19 +250,17 @@ public class AdjList {
 		int[] d = df[0];
 		int[] f = df[1];
 		int[] parent = df[2];
-		if(this.directed){
-		return hasCycle_directed(d,f,parent);
-		} else {
-		return hasCycle_undirected(d,f);
-		}
 
+		return Cycle_Path(d,f,parent);
+		
   }
 
-  public boolean hasCycle_directed(int[] d,int[] f, int[] parent){
+  public boolean Cycle_Path(int[] d,int[] f, int[] parent){
     for(int u=0; u<this.n; u++){
       for(PairIntFloat p : this.adjlist[u]){
 		int v = p.getA();
-        if(d[v]<d[u] && f[u]<f[v]){
+		if (!this.directed && v == parent[u]) continue; 
+        if(d[v]<=d[u] && f[u]<f[v]){ // au cas ou il y a des boucles 
 			int courant = u;
             LinkedList<Integer> cycle = new LinkedList<>();
             cycle.addFirst(courant + 1);
@@ -252,11 +277,6 @@ public class AdjList {
     return false; 
   }
 
-
-  public boolean hasCycle_undirected(int[] d,int[] f){
-      //TODO
-      return false; 
-  }
 
 
 
