@@ -294,5 +294,48 @@ public class AdjMatrix {
     }
   }
 
+  public int[] CC(){
+    int[] cc = new int[this.n];
+
+    int cpt = 1 ;
+
+    if (this.directed) {
+      System.out.println("echec car graphes orientés");
+      return null;
+    }
+
+    for (int s = 0; s < this.n; s++){
+      if (cc[s]==0) {
+        DFS_CC(s,cpt,cc);
+        cpt=cpt+1;
+      }
+    }
+
+    return cc;
+  }
+
+  private void DFS_CC(int s, int cpt, int [] cc){
+    cc[s]=cpt;
+
+    for (int t = 0; t <this.n; t++){
+      if (this.adjmat[s][t]!=0 && cc[t]==0){
+        DFS_CC(t,cpt,cc);
+      }
+    }
+
+  }
+
+  public boolean isConnected() {
+    
+    int[] comp = this.directed ? this.SCC() : this.CC();
+
+    for (int c : comp) {
+      if (c != 1) return false;
+    }
+    return true;
+  }
+
+
+
 }
 

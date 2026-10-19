@@ -78,16 +78,30 @@ public class Main {
 
 
     
-    System.out.println("--------SCC_liste---------");
+    /*System.out.println("--------SCC_liste---------");
     int[] scc_matrice = graphM.SCC(); 
     for (int i = 0; i < scc_matrice.length; i++) {
         System.out.println("Sommet " + (i + 1) + " -> Groupe " + scc_matrice[i]);
     } 
-
+      
     System.out.println("--------SCC_liste---------");
     int[] scc_liste = graphL.SCC(); 
     for (int i = 0; i < scc_liste.length; i++) {
         System.out.println("Sommet " + (i + 1) + " -> Groupe " + scc_liste[i]);
+    } 
+    
+    */
+
+    System.out.println("--------CC_liste---------");
+    int[] cc_matrice = graphM.CC(); 
+    for (int i = 0; i < cc_matrice.length; i++) {
+        System.out.println("Sommet " + (i + 1) + " -> Groupe " + cc_matrice[i]);
+    } 
+
+    System.out.println("--------CC_liste---------");
+    int[] cc_liste = graphL.CC(); 
+    for (int i = 0; i < cc_liste.length; i++) {
+        System.out.println("Sommet " + (i + 1) + " -> Groupe " + cc_liste[i]);
     } 
 
     
