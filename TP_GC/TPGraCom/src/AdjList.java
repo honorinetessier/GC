@@ -277,6 +277,42 @@ public class AdjList {
     return false; 
   }
 
+  public int[] SCC(){
+	int[][] df = this.DFSNum(1);
+    int[] f = df[1];
+
+	AdjList gT = this.list_to_transpose_list();
+
+	List<Integer> f_sommet = new ArrayList<>();
+    for (int i = 0; i < this.n; i++) {
+        f_sommet.add(i);
+    }
+	Collections.sort(f_sommet, (u, v) -> Integer.compare(f[v], f[u]));
+
+	int[] scc = new int[this.n];
+	int groupe = 0; 
+
+	for(int u : f_sommet){
+		if(scc[u]==0){
+			groupe++; 
+			gT.dfsSCC(u,scc,groupe);
+
+		}
+	}
+	return scc; 
+
+  }
+
+  private void dfsSCC(int u, int[] scc, int group) {
+    scc[u] = group;
+    for (PairIntFloat p : this.adjlist[u]) {
+        int v = p.getA();
+        if (scc[v] == 0) {
+            dfsSCC(v, scc, group);
+        }
+    }
+  }	
+
 
 
 

@@ -76,6 +76,20 @@ public class Main {
     System.out.println("----HasCycle_liste----");
     System.out.println(graphL.hasCycle());
 
+
+    
+    System.out.println("--------SCC_liste---------");
+    int[] scc_matrice = graphM.SCC(); 
+    for (int i = 0; i < scc_matrice.length; i++) {
+        System.out.println("Sommet " + (i + 1) + " -> Groupe " + scc_matrice[i]);
+    } 
+
+    System.out.println("--------SCC_liste---------");
+    int[] scc_liste = graphL.SCC(); 
+    for (int i = 0; i < scc_liste.length; i++) {
+        System.out.println("Sommet " + (i + 1) + " -> Groupe " + scc_liste[i]);
+    } 
+
     
     
       sc.close();
